@@ -1,0 +1,43 @@
+@model List<Note>
+@{
+    ViewData["Title"] = "Мої нотатки";
+    var search = ViewData["Search"] as string;
+}
+
+<h2>Мої нотатки</h2>
+
+<form asp-action="Create" method="post" class="mb-4" style="max-width:500px">
+    <div class="mb-2">
+        <input name="title" class="form-control" placeholder="Заголовок" required />
+    </div>
+    <div class="mb-2">
+        <textarea name="content" class="form-control" placeholder="Текст" rows="3"></textarea>
+    </div>
+    <button type="submit" class="btn btn-success">Додати</button>
+</form>
+
+<form asp-action="Index" method="get" class="mb-3" style="max-width:500px">
+    <div class="input-group">
+        <input name="search" value="@search" class="form-control" placeholder="Пошук..." />
+        <button type="submit" class="btn btn-primary">Знайти</button>
+    </div>
+</form>
+
+@foreach (var note in Model)
+{
+    <div class="card mb-2" style="max-width:500px">
+        <div class="card-body">
+            <h5>@note.Title</h5>
+            <p style="white-space:pre-wrap">@note.Content</p>
+            <small class="text-muted">@note.CreatedAt.ToString("dd.MM.yyyy HH:mm")</small>
+            <form asp-action="Delete" asp-route-id="@note.Id" method="post">
+                <button class="btn btn-sm btn-danger">Видалити</button>
+            </form>
+        </div>
+    </div>
+}
+
+@if (!Model.Any())
+{
+    <p>Нотаток немає.</p>
+}
